@@ -1,0 +1,94 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Robot: Install/update dependencies",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "tools/install_dev.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "detail": "Install pinned robot libraries and developer tools into this workspace .venv.",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      }
+    },
+    {
+      "label": "Robot: Format all Python",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "black",
+        "."
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "detail": "Apply Black formatting to the whole repository.",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      }
+    },
+    {
+      "label": "Robot: Check all labs",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "tools/check.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "robotServer",
+      "type": "promptString",
+      "description": "NetworkTables server hostname or IP",
+      "default": "roboRIO-677-FRC.local"
+    },
+    {
+      "id": "captureSeconds",
+      "type": "promptString",
+      "description": "Capture duration in seconds (greater than 0, at most 300)",
+      "default": "5"
+    },
+    {
+      "id": "captureFilename",
+      "type": "promptString",
+      "description": "New CSV filename in tests/fixtures/vision (existing files are never overwritten)",
+      "default": "practice.csv"
+    }
+  ]
+}

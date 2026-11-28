@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Robot simulator (open robot.py first)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "robotpy",
+      "args": ["sim"],
+      "cwd": "${fileDirname}",
+      "console": "integratedTerminal"
+    }
+  ]
+}
