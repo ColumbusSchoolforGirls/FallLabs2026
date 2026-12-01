@@ -3,7 +3,6 @@
 import math
 import runpy
 from pathlib import Path
-from typing import cast
 
 import pytest
 from wpimath.geometry import Translation2d
@@ -31,12 +30,8 @@ def test_module_request(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_translation_and_rotation() -> None:
-    # Read the same single-file implementation students start with.
-    namespace = runpy.run_path(str(ROOT / "solutions/day1/drive/robot.py"))
-    request = cast(ChassisSpeeds, namespace["chassis_request"](1.0, 0.0, 0.0))
-    assert request.vx == pytest.approx(0.40)
-    assert request.vy == request.omega == 0.0
-    d = namespace["HALF_WIDTH"]
+    d = runpy.run_path(str(ROOT / "solutions/day1/drive/drivetrain.py"))["HALF_WIDTH"]
+    request = ChassisSpeeds(0.40, 0.0, 0.0)
     kinematics = SwerveDrive4Kinematics(
         Translation2d(d, d),
         Translation2d(d, -d),

@@ -9,6 +9,14 @@
   "mypy-type-checker.importStrategy": "fromEnvironment",
   "mypy-type-checker.preferDaemon": false,
   "black-formatter.importStrategy": "fromEnvironment",
+  "notebook.editorOptionsCustomizations": {
+    "editor.quickSuggestions": {
+      "other": "on",
+      "comments": "off",
+      "strings": "off"
+    },
+    "editor.suggestOnTriggerCharacters": true
+  },
   "[python]": {
     "editor.defaultFormatter": "ms-python.black-formatter",
     "editor.formatOnSave": true,
@@ -24,5 +32,6 @@
   ],
   "ruff.importStrategy": "fromEnvironment",
   "debug.saveBeforeStart": "allEditorsInAllGroups",
-  "task.saveBeforeRun": "always"
+  "task.saveBeforeRun": "always",
+  "python-envs.pythonProjects": []
 }

@@ -26,6 +26,33 @@
       }
     },
     {
+      "label": "Robot: Sync robot dependencies",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "robotpy",
+        "sync",
+        "--no-upgrade-project"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "detail": "Read pyproject.toml, sync laptop libraries, and cache roboRIO packages while online.",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      }
+    },
+    {
       "label": "Robot: Format all Python",
       "type": "process",
       "command": "${workspaceFolder}/.venv/bin/python",
@@ -52,23 +79,357 @@
       }
     },
     {
-      "label": "Robot: Check all labs",
+      "label": "Robot: Fix lint and imports",
       "type": "process",
       "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "ruff",
+        "check",
+        "--fix",
+        "."
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "detail": "Apply Ruff safe fixes and import sorting; review changes in Source Control.",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
       "windows": {
         "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      }
+    },
+    {
+      "label": "Robot: Check formatting",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "black",
+        "--check",
+        "."
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
       },
+      "detail": "Check formatting without editing files.",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      }
+    },
+    {
+      "label": "Robot: Lint",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "ruff",
+        "check",
+        "--output-format",
+        "concise",
+        "."
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "detail": "Check all Python files and show diagnostics in Problems.",
+      "problemMatcher": [
+        {
+          "owner": "robot-ruff",
+          "source": "ruff",
+          "fileLocation": [
+            "relative",
+            "${workspaceFolder}"
+          ],
+          "severity": "error",
+          "pattern": {
+            "regexp": "^(.+):(\\d+):(\\d+): (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          }
+        }
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      }
+    },
+    {
+      "label": "Robot: Type check",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "mypy"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "detail": "Strict mypy for robot code, scripts, and tests using pyproject.toml.",
+      "problemMatcher": [
+        {
+          "owner": "robot-mypy",
+          "source": "mypy",
+          "fileLocation": [
+            "relative",
+            "${workspaceFolder}"
+          ],
+          "pattern": {
+            "regexp": "^(.+):(\\d+): (error|warning): (.*)$",
+            "file": 1,
+            "line": 2,
+            "severity": 3,
+            "message": 4
+          }
+        }
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      }
+    },
+    {
+      "label": "Robot: Run unit tests",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "pytest"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "detail": "Run the focused control-function and vision-replay tests; individual test debugging is in the Testing sidebar.",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      }
+    },
+    {
+      "label": "Robot: Run robot lifecycle tests",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "robotpy",
+        "test",
+        "-j",
+        "1",
+        "--",
+        "-o",
+        "testpaths=tests/pyfrc_test.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "detail": "Run full-robot disabled, autonomous, teleop, and practice tests with native vendor simulation.",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      }
+    },
+    {
+      "label": "Robot: Check code",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
       "args": [
         "tools/check.py"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
       },
+      "detail": "Run the same formatting, lint, typing, unit, and lifecycle checks as CI.",
+      "problemMatcher": [
+        {
+          "owner": "robot-mypy",
+          "source": "mypy",
+          "fileLocation": [
+            "relative",
+            "${workspaceFolder}"
+          ],
+          "pattern": {
+            "regexp": "^(.+):(\\d+): (error|warning): (.*)$",
+            "file": 1,
+            "line": 2,
+            "severity": 3,
+            "message": 4
+          }
+        }
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
       "group": {
         "kind": "test",
         "isDefault": true
       },
-      "problemMatcher": []
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      }
+    },
+    {
+      "label": "Robot: Simulate",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "robotpy",
+        "sim"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "detail": "Launch the robot simulator; use F5 for breakpoints.",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "dependsOn": "Robot: Check code",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      }
+    },
+    {
+      "label": "Robot: Deploy",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "robotpy",
+        "deploy"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "detail": "Run all code checks, then deploy to team 677. Sync dependencies beforehand while online.",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "dependsOn": "Robot: Check code",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      }
+    },
+    {
+      "label": "Robot: Capture vision trace",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "tools/capture_alignment.py",
+        "--server",
+        "${input:robotServer}",
+        "--seconds",
+        "${input:captureSeconds}",
+        "--output",
+        "${workspaceFolder}/tests/fixtures/vision/${input:captureFilename}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "detail": "Read Limelight data from NetworkTables and save a new regression CSV; never commands actuators.",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      }
+    },
+    {
+      "label": "Robot: Replay vision traces",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "pytest",
+        "tests/unit/test_vision_replay.py",
+        "-v"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "detail": "Replay all competition vision CSV files, including newly captured traces.",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      }
     }
   ],
   "inputs": [

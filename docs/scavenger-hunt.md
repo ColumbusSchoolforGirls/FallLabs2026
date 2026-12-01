@@ -19,8 +19,8 @@ write its manufacturer/model, location, job and one connection.
    Add the encoder’s return path.
 2. Draw the **power path** from the battery to the motor. Where would a tripped
    breaker interrupt it? Which components could still communicate?
-3. Pick one module. Find its three IDs in `MODULE_CONFIG` and compare them to
-   the hardware map. Point to the three matching devices.
+3. Pick one module. Find its three IDs in `MODULE_CONFIG` in the Day 1
+   [drivetrain.py](../labs/day1/drive/drivetrain.py) and compare them to the hardware map. Point to the three matching devices.
 4. Read the Driver Station tabs. Where do you find USB order, robot connection,
    battery voltage and faults? Point out Disable and emergency stop.
 5. Pick a failure: joystick unplugged, radio offline, or one CAN controller

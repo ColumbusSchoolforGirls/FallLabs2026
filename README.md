@@ -6,7 +6,7 @@ after each run so everyone edits, deploys, enables, tests, and disables.
 
 | Day | Projects | What you’ll do |
 | --- | --- | --- |
-| 1 · Meet the robot | [Drive](labs/day1/drive) | Find the hardware, deploy a working robot, and change the controls |
+| 1 · Meet the robot | [Python warm-up](labs/day1/python-basics) · [Drive](labs/day1/drive) | Practice Python, find the hardware, then deploy and modify a working robot |
 | 2 · Program hardware | [Configure](labs/day2/configure) · [Gamepad](labs/day2/gamepad) · [Sensor](labs/day2/sensor) · [Debug](labs/day2/debug) | Configure a SparkMax, control retract, read a limit switch, and isolate faults |
 | 3 · Swerve | [Module](labs/day3/module) · [Teleop](labs/day3/teleop) | Bring up one module, check its calibration, then convert joystick inputs into four module states |
 
@@ -14,3 +14,38 @@ Bring the [scavenger hunt](docs/scavenger-hunt.md) to the robot. Use the [hardwa
 map](docs/hardware.md), [debugging sheet](docs/debugging.md), and [deployment and
 recovery guide](docs/deployment.md) during the labs. Instructors can use the
 [facilitator plan](docs/facilitator.md) and [reference projects](solutions/README.md).
+
+## Deploy to the robot
+
+Set up and activate the repository’s Python 3.14 `.venv` in the VS Code
+terminal. From the repository root, install the pinned dependencies and run
+the same checks as the **Robot: Check code** task.
+
+```sh
+python -m pip install -r requirements-dev.txt
+python tools/check.py
+```
+
+While online, change into the robot exercise you want to deploy and cache its
+roboRIO packages. This example uses the Day 1 drive lab.
+
+```sh
+cd labs/day1/drive
+python -m robotpy sync --no-upgrade-project
+```
+
+Connect the laptop to the robot network and leave the robot **disabled** in
+Driver Station. Confirm the exercise folder and team number (**677**) in its
+`.wpilib/wpilib_preferences.json`. Save your changes, then run these commands
+from that same exercise folder.
+
+```sh
+python -m mypy .
+python -m robotpy deploy --builtin
+```
+
+The `--builtin` flag runs RobotPy’s lifecycle tests before deployment. Check
+the terminal for a successful deploy and confirm Driver Station sees robot code.
+Follow the [physical test checklist](docs/deployment.md#physical-test-checklist)
+before enabling. To switch labs, disable first and change into the new exercise
+folder.
