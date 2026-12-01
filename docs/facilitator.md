@@ -8,7 +8,7 @@ Each student does an independent edit-to-disable cycle on Day 1.
 | --- | --- |
 | 1 | 0–15 terminology and deployment overview · 15–45 Python warm-up · 45–75 scavenger hunt and Driver Station walkthrough · 75–85 break · 85–120 setup and deploy · 120–165 drive edits · 165–180 demos and recap |
 | 2 | 0–45 logic and lifecycle lesson · 45–75 configure · 75–105 gamepad · 105–115 break · 115–140 sensor · 140–165 debugging · 165–180 student-designed behavior and recap |
-| 3 | 0–20 drivetrains · 20–40 module walkthrough · 40–70 module control · 70–80 break · 80–110 calibration and fault isolation · 110–150 teleop · 150–180 driving challenge |
+| 3 | 0–20 drivetrains · 20–40 module walkthrough · 40–70 module control · 70–80 break · 80–110 calibration and fault isolation · 110–150 teleop · 150–180 implement and test tank drive |
 
 Before class, confirm the training robot and inventory, cache dependencies,
 prepare a clear test area, and keep the approved robot application available.
