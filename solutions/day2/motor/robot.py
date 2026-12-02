@@ -1,4 +1,4 @@
-"""Intake deploy motor practice using the existing retracted limit switch."""
+"""Bench motor solution for Challenge 3: stop at the limit switch."""
 
 import rev
 import wpilib
@@ -7,16 +7,6 @@ ALLOW_REAL_OUTPUT = False  # Set True only after completing the hardware checkli
 MOTOR_CAN_ID = 20
 SWITCH_DIO = 9
 CONTROLLER_PORT = 0
-MAX_RETRACT_OUTPUT = 0.08
-
-
-def gamepad_output(held: bool) -> float:
-    return -MAX_RETRACT_OUTPUT if held else 0.0
-
-
-def requested_output(held: bool, raw_switch: bool) -> float:
-    # The active-low switch reads False when pressed.
-    return gamepad_output(held) if raw_switch else 0.0
 
 
 class MyRobot(wpilib.TimedRobot):
@@ -46,21 +36,20 @@ class MyRobot(wpilib.TimedRobot):
         wpilib.SmartDashboard.putNumber("Motor CAN ID", MOTOR_CAN_ID)
 
     def teleopPeriodic(self) -> None:
-        raw_switch = self.limit_switch.get()
         held = self.driver.getAButton()
-        output = requested_output(held, raw_switch)
+        raw_switch = self.limit_switch.get()
+        switch_pressed = not raw_switch
+        request = 0.08 if held and not switch_pressed else 0.0
+        connected = wpilib.DriverStation.isJoystickConnected(CONTROLLER_PORT)
         wpilib.SmartDashboard.putBoolean("A held", held)
-        wpilib.SmartDashboard.putNumber("Requested output", output)
-        # Keep a separate physical limit check even while experimenting with logic.
+        wpilib.SmartDashboard.putNumber("Requested output", request)
         if (
-            (ALLOW_REAL_OUTPUT or self.isSimulation())
+            ALLOW_REAL_OUTPUT
             and self.configured
-            and raw_switch
-            and held
+            and connected
             and self.driver.getRightBumperButton()
-            and wpilib.DriverStation.isJoystickConnected(CONTROLLER_PORT)
         ):
-            self.motor.set(max(-MAX_RETRACT_OUTPUT, min(0.0, output)))
+            self.motor.set(request)
         else:
             self.motor.stopMotor()
 

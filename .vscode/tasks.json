@@ -348,33 +348,6 @@
       }
     },
     {
-      "label": "Robot: Deploy",
-      "type": "process",
-      "command": "${workspaceFolder}/.venv/bin/python",
-      "args": [
-        "-m",
-        "robotpy",
-        "deploy"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "detail": "Run all code checks, then deploy to team 677. Sync dependencies beforehand while online.",
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
-      "runOptions": {
-        "instanceLimit": 1
-      },
-      "dependsOn": "Robot: Check code",
-      "windows": {
-        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
-      }
-    },
-    {
       "label": "Robot: Capture vision trace",
       "type": "process",
       "command": "${workspaceFolder}/.venv/bin/python",
@@ -430,6 +403,45 @@
       "windows": {
         "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
       }
+    },
+    {
+      "label": "Lab: Sync robot dependencies",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "robotpy",
+        "sync",
+        "--no-upgrade-project"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/${input:robotLabFolder}"
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      }
+    },
+    {
+      "label": "Lab: Deploy to robot",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "${workspaceFolder}/tools/deploy_lab.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/${input:robotLabFolder}"
+      },
+      "problemMatcher": [],
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      }
     }
   ],
   "inputs": [
@@ -450,6 +462,33 @@
       "type": "promptString",
       "description": "New CSV filename in tests/fixtures/vision (existing files are never overwritten)",
       "default": "practice.csv"
+    },
+    {
+      "id": "robotLabFolder",
+      "type": "pickString",
+      "description": "Choose the robot lab",
+      "options": [
+        {
+          "label": "Day 1 · Drive",
+          "value": "labs/day1/drive"
+        },
+        {
+          "label": "Day 2 · Bench motor",
+          "value": "labs/day2/motor"
+        },
+        {
+          "label": "Day 3 · One module",
+          "value": "labs/day3/module"
+        },
+        {
+          "label": "Day 3 · Teleop",
+          "value": "labs/day3/teleop"
+        },
+        {
+          "label": "Day 3 · Tank drive",
+          "value": "labs/day3/tank-drive"
+        }
+      ]
     }
   ]
 }

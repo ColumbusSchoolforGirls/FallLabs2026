@@ -7,7 +7,7 @@ after each run so everyone edits, deploys, enables, tests, and disables.
 | Day | Projects | What you’ll do |
 | --- | --- | --- |
 | 1 · Meet the robot | [Python warm-up](labs/day1/python-basics) · [Drive](labs/day1/drive) | Practice Python, find the hardware, then deploy and modify a working robot |
-| 2 · Program hardware | [Intake lab](labs/day2/intake) | Configure a SparkMax, control retract, read a limit switch, and isolate faults |
+| 2 · Program hardware | [Bench motor lab](labs/day2/motor) | Configure a SparkMax, spin a bench motor, then control it with a button and a switch |
 | 3 · Swerve | [Module](labs/day3/module) · [Teleop](labs/day3/teleop) · [Tank drive](labs/day3/tank-drive) | Bring up one module, check its calibration, then build a separate tank-drive project from bare motors |
 
 Bring the [scavenger hunt](docs/scavenger-hunt.md) to the robot. Use the [hardware
@@ -16,6 +16,21 @@ recovery guide](docs/deployment.md) during the labs. Instructors can use the
 [facilitator plan](docs/facilitator.md) and [reference projects](solutions/README.md).
 
 ## Deploy to the robot
+
+### VS Code tasks
+
+1. Open the repository root in VS Code. Set up the shared .venv and run
+   **Robot: Install/update dependencies** if needed.
+2. While online, open **Tasks: Run Task → Lab: Sync robot dependencies** and
+   pick the lab you plan to deploy.
+3. Save your edits. Connect to the robot network and confirm Driver Station
+   is disabled for team 677.
+4. Run **Tasks: Run Task → Lab: Deploy to robot** and pick the same lab.
+   The task checks that lab and deploys it from its own folder. For tank
+   drive, it uses the lab’s hardware-only workflow and skips simulated
+   lifecycle tests. Verify the deploy in the task terminal before enabling.
+
+### Terminal equivalent
 
 Set up and activate the repository’s Python 3.14 `.venv` in the VS Code
 terminal. From the repository root, install the pinned dependencies and run

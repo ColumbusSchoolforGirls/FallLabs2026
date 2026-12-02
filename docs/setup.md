@@ -12,8 +12,6 @@ panel on Day 2 to change channel 9. Open the SmartDashboard/NetworkTables values
 for the signals listed in each lesson. Swerve simulation checks code and
 requested states; it has no drivetrain physics or measured module motion.
 
-The VS Code task list matches the team template. Its root-level simulation,
-deployment, and lifecycle tasks assume a single robot project. In Fall Labs,
-use the commands above and the [deployment guide](deployment.md) from the
-selected exercise folder. Vision capture and replay tasks belong to the
-template project.
+Use **Lab: Sync robot dependencies** and **Lab: Deploy to robot** to select an
+exercise from the repository root. See the [deployment steps](../README.md#deploy-to-the-robot).
+The original template tasks follow the template's single-project layout.

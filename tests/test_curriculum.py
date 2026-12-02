@@ -3,6 +3,7 @@
 import math
 import runpy
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 from wpimath.geometry import Translation2d
@@ -12,12 +13,38 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.mark.parametrize(
-    "held,clear,expected",
-    [(False, False, 0.0), (False, True, 0.0), (True, False, 0.0), (True, True, -0.08)],
+    "held,raw_switch,expected",
+    [(False, False, 0.0), (False, True, 0.0), (True, False, 0.0), (True, True, 0.08)],
 )
-def test_sensor_truth_table(held: bool, clear: bool, expected: float) -> None:
-    functions = runpy.run_path(str(ROOT / "solutions/day2/intake/robot.py"))
-    assert functions["requested_output"](held, clear) == expected
+@pytest.mark.parametrize("allow_output", [False, True])
+def test_bench_motor_switch(
+    monkeypatch: pytest.MonkeyPatch,
+    held: bool,
+    raw_switch: bool,
+    expected: float,
+    allow_output: bool,
+) -> None:
+    namespace = runpy.run_path(str(ROOT / "solutions/day2/motor/robot.py"))
+    teleop = namespace["MyRobot"].teleopPeriodic
+    monkeypatch.setitem(teleop.__globals__, "ALLOW_REAL_OUTPUT", allow_output)
+    hardware = Mock()
+    hardware.DriverStation.isJoystickConnected.return_value = True
+    monkeypatch.setitem(teleop.__globals__, "wpilib", hardware)
+    robot = Mock(configured=True)
+    robot.limit_switch.get.return_value = raw_switch
+    robot.driver.getAButton.return_value = held
+    robot.driver.getRightBumperButton.return_value = True
+
+    teleop(robot)
+
+    hardware.SmartDashboard.putNumber.assert_called_once_with(
+        "Requested output", expected
+    )
+    if allow_output:
+        robot.motor.set.assert_called_once_with(expected)
+    else:
+        robot.motor.stopMotor.assert_called_once_with()
+        robot.motor.set.assert_not_called()
 
 
 def test_module_request(monkeypatch: pytest.MonkeyPatch) -> None:

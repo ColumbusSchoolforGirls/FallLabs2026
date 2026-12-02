@@ -1,4 +1,4 @@
-"""Intake deploy motor practice using the existing retracted limit switch."""
+"""Bench motor practice with a gamepad and limit switch."""
 
 import rev
 import wpilib
@@ -7,7 +7,6 @@ ALLOW_REAL_OUTPUT = False  # Set True only after completing the hardware checkli
 MOTOR_CAN_ID = 20
 SWITCH_DIO = 9
 CONTROLLER_PORT = 0
-MAX_RETRACT_OUTPUT = 0.08
 
 
 class MyRobot(wpilib.TimedRobot):
@@ -29,7 +28,7 @@ class MyRobot(wpilib.TimedRobot):
 
     # Challenge 1: spin the motor when the robot enables
     # Challenge 2: spin the motor when the A button is pressed
-    # Challenge 3: spin the motor when the limit switch is hit
+    # Challenge 3: spin while A is held until the limit switch is hit
     def teleopPeriodic(self) -> None:
         pass
 
