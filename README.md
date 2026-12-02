@@ -7,7 +7,7 @@ after each run so everyone edits, deploys, enables, tests, and disables.
 | Day | Projects | What you’ll do |
 | --- | --- | --- |
 | 1 · Meet the robot | [Python warm-up](labs/day1/python-basics) · [Drive](labs/day1/drive) | Practice Python, find the hardware, then deploy and modify a working robot |
-| 2 · Program hardware | [Configure](labs/day2/configure) · [Gamepad](labs/day2/gamepad) · [Sensor](labs/day2/sensor) · [Debug](labs/day2/debug) | Configure a SparkMax, control retract, read a limit switch, and isolate faults |
+| 2 · Program hardware | [Intake lab](labs/day2/intake) | Configure a SparkMax, control retract, read a limit switch, and isolate faults |
 | 3 · Swerve | [Module](labs/day3/module) · [Teleop](labs/day3/teleop) · [Tank drive](labs/day3/tank-drive) | Bring up one module, check its calibration, then build a separate tank-drive project from bare motors |
 
 Bring the [scavenger hunt](docs/scavenger-hunt.md) to the robot. Use the [hardware

@@ -10,10 +10,13 @@ CONTROLLER_PORT = 0
 MAX_RETRACT_OUTPUT = 0.08
 
 
+def gamepad_output(held: bool) -> float:
+    return -MAX_RETRACT_OUTPUT if held else 0.0
+
+
 def requested_output(held: bool, raw_switch: bool) -> float:
-    # DigitalInput returns False when the reference robot's switch is pressed.
-    # TODO: Request retract only with A held and the switch clear.
-    return 0.0
+    # The active-low switch reads False when pressed.
+    return gamepad_output(held) if raw_switch else 0.0
 
 
 class MyRobot(wpilib.TimedRobot):

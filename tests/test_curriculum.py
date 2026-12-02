@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
     [(False, False, 0.0), (False, True, 0.0), (True, False, 0.0), (True, True, -0.08)],
 )
 def test_sensor_truth_table(held: bool, clear: bool, expected: float) -> None:
-    functions = runpy.run_path(str(ROOT / "solutions/day2/sensor/robot.py"))
+    functions = runpy.run_path(str(ROOT / "solutions/day2/intake/robot.py"))
     assert functions["requested_output"](held, clear) == expected
 
 

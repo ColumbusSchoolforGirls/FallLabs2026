@@ -10,23 +10,13 @@ CONTROLLER_PORT = 0
 MAX_RETRACT_OUTPUT = 0.08
 
 
-def requested_output(held: bool, raw_switch: bool) -> float:
-    # DigitalInput returns False when the reference robot's switch is pressed.
-    if held and raw_switch:
-        return -MAX_RETRACT_OUTPUT
-    return 0.0
-
-
 class MyRobot(wpilib.TimedRobot):
     def robotInit(self) -> None:
         self.driver = wpilib.XboxController(CONTROLLER_PORT)
         self.limit_switch = wpilib.DigitalInput(SWITCH_DIO)
         self.motor = rev.SparkMax(MOTOR_CAN_ID, rev.SparkLowLevel.MotorType.kBrushless)
-        config = rev.SparkMaxConfig()
-        # TODO: Match inversion, current limit, and idle mode to the team configuration.
-        config.openLoopRampRate(0.5)
-        # TODO: Apply the configuration and report the vendor status.
-        self.configured = False
+        # TODO 1: Configure inversion, current limit, idle mode and ramp.
+        # Apply the config without persisting it and publish the vendor status.
         wpilib.SmartDashboard.putString("Motor configuration", "TODO")
 
     def robotPeriodic(self) -> None:
@@ -37,24 +27,11 @@ class MyRobot(wpilib.TimedRobot):
         )
         wpilib.SmartDashboard.putNumber("Motor CAN ID", MOTOR_CAN_ID)
 
+    # Challenge 1: spin the motor when the robot enables
+    # Challenge 2: spin the motor when the A button is pressed
+    # Challenge 3: spin the motor when the limit switch is hit
     def teleopPeriodic(self) -> None:
-        raw_switch = self.limit_switch.get()
-        held = self.driver.getAButton()
-        output = 0.0  # Configuration exercise has no motion test.
-        wpilib.SmartDashboard.putBoolean("A held", held)
-        wpilib.SmartDashboard.putNumber("Requested output", output)
-        # Keep a separate physical limit check even while experimenting with logic.
-        if (
-            (ALLOW_REAL_OUTPUT or self.isSimulation())
-            and self.configured
-            and raw_switch
-            and held
-            and self.driver.getRightBumperButton()
-            and wpilib.DriverStation.isJoystickConnected(CONTROLLER_PORT)
-        ):
-            self.motor.set(max(-MAX_RETRACT_OUTPUT, min(0.0, output)))
-        else:
-            self.motor.stopMotor()
+        pass
 
     def disabledInit(self) -> None:
         self.motor.stopMotor()
